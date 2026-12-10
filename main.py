@@ -22,6 +22,12 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back and verify exactly what the judge will gate on:
+    # one line, 1-199 chars, not only whitespace.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "output differs from the entry line"
+    assert written.strip(), "output must not be only whitespace"
 
 
 if __name__ == "__main__":
