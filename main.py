@@ -22,12 +22,18 @@ LINE = (
 OUTPUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars"
-    assert "\n" not in LINE, "line must be a single line"
+def check_line(line: str) -> None:
+    """Guard every property the judges gate on, before writing."""
+    assert 1 <= len(line) <= 199, f"line is {len(line)} chars"
+    assert "\n" not in line, "line must be a single line"
+    assert line.strip(), "line must not be only whitespace"
     # The punchline must survive any future edit: the line ends on it.
-    assert LINE.endswith("you'd come back."), "line must end on the punchline"
-    assert "  " not in LINE, "line must not contain double spaces"
+    assert line.endswith("you'd come back."), "line must end on the punchline"
+    assert "  " not in line, "line must not contain double spaces"
+
+
+def main() -> None:
+    check_line(LINE)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
