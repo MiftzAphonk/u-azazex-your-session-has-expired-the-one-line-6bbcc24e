@@ -4,13 +4,19 @@
 Writes exactly one line (<=199 chars) to /output/entry.txt: the
 'your session has expired, please log in again' notice, rewritten
 as funny and as painful as possible.
+
+The take is a eulogy, not a scold: the unsaved work *died believing
+you'd come back* — the guilt lands on the reader, and the punchline
+("died believing you'd come back") sits on the final words. Shorter
+than the previous entry (96 vs 118 characters) and the sting is
+personal instead of accusatory.
 """
 
 import os
 
 LINE = (
     "Your session has expired. Please log in again. "
-    "Your unsaved work trusted you to save it, and look how that turned out."
+    "Your unsaved work died believing you'd come back."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
